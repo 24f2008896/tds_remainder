@@ -16,3 +16,18 @@ The questions.json file should be in the format:
   "q-time-use-review-server": "Time Use Charts: which data story would you share?"
 }
 ```
+To enable save on any page use:
+```js
+document.querySelectorAll('[data-question]').forEach(el=>{
+  const body = el.querySelector('.card-body') || el;
+  if(!el.querySelector('.valid-feedback')){
+    const d=document.createElement('div');
+    d.className='valid-feedback';
+    body.append(d);
+  }
+  if(!el.querySelector('.invalid-feedback')){
+    const d=document.createElement('div');
+    d.className='invalid-feedback';
+    body.append(d);
+  }
+});```
